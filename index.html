@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 Monthsary ♡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue:        #198FC7;   /* primary deep sky blue  */
+      --blue-light:  #5CBDEA;   /* soft azure accent       */
+      --blue-pale:   #d6eef9;   /* very light tint         */
+      --blue-mist:   #eaf6fd;   /* almost-white bg tint    */
+      --cream:       #f4fbff;   /* page background         */
+      --ink:         #0d2a3a;   /* near-black for text     */
+      --muted:       #4a7a96;   /* muted blue-grey         */
+      --shimmer:     #a8ddf4;   /* divider / borders       */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      font-family: 'Lato', sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Subtle radial glow behind page ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 10%, rgba(92,189,234,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 60% at 80% 80%, rgba(25,143,199,.12) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Floating bubbles (replace petals) ── */
+    .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .petal {
+      position: absolute;
+      top: -60px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) scale(1) rotate(0deg);   opacity: .55; }
+      70%  { opacity: .3; }
+      100% { transform: translateY(110vh) scale(.6) rotate(180deg); opacity: 0; }
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+
+    /* ── Header badge ── */
+    .badge {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: fadeDown .9s ease both;
+    }
+    .badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(72px, 14vw, 120px);
+      font-weight: 300;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .badge-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(22px, 5vw, 32px);
+      color: var(--muted);
+      margin-top: -6px;
+    }
+    .badge-divider {
+      display: flex; align-items: center; gap: 12px;
+      justify-content: center; margin-top: 18px;
+    }
+    .badge-divider span { width: 60px; height: 1px; background: var(--shimmer); }
+    .heart { color: var(--blue-light); font-size: 18px; }
+
+    /* ── Card ── */
+    .card {
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--blue-pale);
+      border-radius: 6px;
+      box-shadow:
+        0 10px 48px rgba(25,143,199,.13),
+        0 2px 10px rgba(25,143,199,.07),
+        inset 0 1px 0 rgba(255,255,255,.8);
+      overflow: hidden;
+      animation: fadeUp 1s .3s ease both;
+      backdrop-filter: blur(4px);
+    }
+    .card-top {
+      background: linear-gradient(135deg, var(--blue) 0%, #0e6fa0 100%);
+      padding: 28px 40px;
+      display: flex; align-items: center; gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* sheen stripe */
+    .card-top::after {
+      content: '';
+      position: absolute;
+      top: -40%; left: -10%;
+      width: 40%; height: 180%;
+      background: rgba(255,255,255,.10);
+      transform: rotate(20deg);
+      pointer-events: none;
+    }
+    .card-top-icon { font-size: 28px; }
+    .card-top-text { font-family: 'Dancing Script', cursive; font-size: 20px; color: rgba(255,255,255,.92); }
+    .card-body { padding: 48px 52px 52px; }
+
+    /* ── No editable styles needed ── */
+
+    /* ── Letter sections ── */
+    .greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(26px, 5vw, 36px);
+      color: var(--blue);
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 2.5vw, 19px);
+      font-weight: 400;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+    .letter-body p { margin-bottom: 22px; }
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .highlight {
+      color: var(--blue);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+
+
+    /* ── Signature ── */
+    .sig-block {
+      margin-top: 40px;
+      border-top: 1px solid var(--blue-pale);
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .sig-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .sig-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(28px, 5vw, 38px);
+      background: linear-gradient(120deg, var(--blue) 0%, var(--blue-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sig-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* ── Edit hint ── */
+    .edit-hint {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .edit-hint svg { opacity: .7; }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity:0; transform: translateY(-24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(32px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity: .5; }
+      50%      { opacity: 1; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      .card-body { padding: 32px 24px 40px; }
+      .card-top  { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating bubbles -->
+<div class="petals" id="petals"></div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="badge">
+    <div class="badge-num">15</div>
+    <div class="badge-label">Months Together</div>
+    <div class="badge-divider">
+      <span></span>
+      <span class="heart">♥</span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- Letter card -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-top-icon">✉</div>
+      <div class="card-top-text">A Letter for my Bubby</div>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Greeting -->
+      <span class="greeting">Happy 15th Monthsaryyy, boveloveee. 💙</span>
+
+      <!-- Body -->
+      <div class="letter-body">
+
+        <p>
+          15 months na tayo and honestly, parang mas comfy na tayo ngayon compared dati. Ngayon umaabot na tayo sa point na napag-uusapan na natin yung future natin seriously HAHAHAHA. Character development yarn.
+        </p>
+
+        <p>
+          Pero jokes aside, I think mas naging mature tayo these past few months. Hindi naman perfect, may mga minor tampuhan parin tayo minsan, pero mas open na tayo mag-usap compared dati. Kahit may misunderstandings, hindi na siya katulad before na puro emotions lang. Unti unti nating natututunan paano i-handle isa't isa.
+        </p>
+
+        <p>
+          Sorry rin pala dun sa time na lagi kong sinasabi na "wag muna pag-usapan." Alam ko nainis ka dun and honestly gets ko naman bakit. Minsan kasi nao-overwhelm lang talaga ako isipin agad yung future kasi parang ang daming pressure bigla. Pero thank you kasi kahit ganon, tinatry mo parin akong intindihin at kausapin nang maayos.
+        </p>
+
+        <p>
+          Ang saya rin ng mga recent dates naten — yung MOA, foodtrip, arcade. Simple gala pero its fun when im with you. Kahit minsan wala naman tayong ginagawa, gusto ko lang talaga kasama ka.
+        </p>
+
+        <p>
+          Anyways, thank you parin for staying with me through all versions of me — yung makulit, yung moody, yung overthinker, at yung clingy. Thank you for making these past 15 months feel safe and comforting kahit may occasional topak tayo pareho.
+        </p>
+
+        <p>
+          Happy 15th monthsary ulit, boveloveee. More dates, more random food trips, more lambing, less tampo sana HAHAHAHA.
+        </p>
+
+        <p>I love you mwaaaaa. 💙</p>
+
+      </div>
+
+      <!-- Signature -->
+      <div class="sig-block">
+        <div class="sig-label">Forever yours,</div>
+        <div class="sig-name">Your Lovelove ♥</div>
+        <div class="sig-date">June 01, 2026 — 15 months & counting</div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+</div>
+
+<script>
+  /* ── Floating bubble rain ── */
+  const container = document.getElementById('petals');
+  const colors = [
+    'rgba(92,189,234,.55)',
+    'rgba(25,143,199,.35)',
+    'rgba(168,221,244,.6)',
+    'rgba(214,238,249,.7)',
+    'rgba(92,189,234,.25)',
+  ];
+  for (let i = 0; i < 32; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random() * 18;
+    p.style.left              = Math.random() * 100 + 'vw';
+    p.style.width             = size + 'px';
+    p.style.height            = size + 'px';
+    p.style.background        = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (7 + Math.random() * 11) + 's';
+    p.style.animationDelay    = (Math.random() * 14) + 's';
+    p.style.opacity           = '0';
+    container.appendChild(p);
+  }
+
+
+</script>
+</body>
+</html>
